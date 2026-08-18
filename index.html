@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<title>心理特质测试 · 认识不一样的自己</title>
+<meta name="description" content="一份轻松的性格心理测试，帮助你从四个维度了解自己的心理特质。仅供自我探索与娱乐参考，不构成专业心理评估。">
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="%230071e3"/><stop offset="1" stop-color="%23bf5af2"/></linearGradient></defs><rect width="100" height="100" rx="24" fill="url(%23g)"/><text x="50" y="70" font-size="56" text-anchor="middle" fill="white" font-family="Arial, sans-serif">&#10022;</text></svg>'>
+
+<!-- 社交分享（Open Graph / Twitter Card） -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="瞎jb试">
+<meta property="og:title" content="心理特质测试 · 认识不一样的自己">
+<meta property="og:description" content="通过 10 个轻松的小问题，从「理性 · 温暖 · 自由 · 远见」四个维度勾勒你的心理特质画像。约 2 分钟，无需注册。">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="心理特质测试 · 认识不一样的自己">
+<meta name="twitter:description" content="通过 10 个问题，勾勒你的心理特质画像。">
+
+<!-- 结构化数据（便于搜索引擎理解） -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "心理特质测试",
+  "alternateName": "心 · 质",
+  "description": "一份轻松的性格心理测试，从理性、温暖、自由、远见四个维度勾勒心理特质画像。仅供自我探索与娱乐参考。",
+  "applicationCategory": "LifestyleApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "zh-CN",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" }
+}
+</script>
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- 顶栏 -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <span class="brand">✦ 瞎 j b 试</span>
+    <span class="topbar-tag">心理特质测试</span>
+  </div>
+</header>
+
+<main>
+
+  <!-- ① 首页 -->
+  <section id="view-landing" class="view is-active">
+    <div class="hero">
+      <p class="eyebrow">PSYCHOLOGICAL PROFILE</p>
+      <h1 class="hero-title">认识不一样的<br><span class="gradient-text">你自己</span></h1>
+      <p class="hero-sub">通过 10 个问题，从「理性 · 温暖 · 自由 · 远见」四个维度<br class="desktop-only">勾勒你的心理特质画像。</p>
+      <div class="hero-cta">
+        <button class="btn btn-primary" id="btn-start">开始测试</button>
+        <button class="btn btn-ghost" id="btn-resume" hidden>继续上次测试</button>
+        <p class="hero-hint">也就用你2分钟吧</p>
+      </div>
+      <div class="glass-card preview-card">
+        <div class="preview-dots">
+          <span class="dot dot-a"></span><span class="dot dot-b"></span><span class="dot dot-c"></span><span class="dot dot-d"></span>
+        </div>
+        <p class="preview-line"><span class="bar bar-a"></span><span class="bar-label">理性架构师</span></p>
+        <p class="preview-line"><span class="bar bar-b"></span><span class="bar-label">温暖守护者</span></p>
+        <p class="preview-line"><span class="bar bar-c"></span><span class="bar-label">自由探索者</span></p>
+        <p class="preview-line"><span class="bar bar-d"></span><span class="bar-label">远见梦想家</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ② 答题 -->
+  <section id="view-quiz" class="view">
+    <div class="quiz-shell">
+      <div class="quiz-top">
+        <button class="btn-back" id="btn-back" aria-label="返回上一题">‹</button>
+        <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+        <span class="quiz-count" id="quiz-count">1 / 10</span>
+      </div>
+      <div class="quiz-card glass-card" id="quiz-card">
+        <h2 class="quiz-title" id="quiz-title"></h2>
+        <div class="quiz-options" id="quiz-options"></div>
+        <div class="quiz-nav">
+          <button class="btn btn-ghost" id="btn-next" disabled>下一题</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ③ 结果 -->
+  <section id="view-result" class="view">
+    <div class="result-shell">
+      <p class="eyebrow">YOUR PROFILE</p>
+      <h1 class="result-title" id="result-title"></h1>
+      <p class="result-tagline" id="result-tagline"></p>
+
+      <div class="glass-card result-card">
+        <p class="result-desc" id="result-desc"></p>
+        <div class="result-strengths" id="result-strengths"></div>
+      </div>
+
+      <div class="glass-card result-card">
+        <p class="card-heading">维度分布</p>
+        <div id="dimension-bars" class="dimension-bars"></div>
+      </div>
+
+      <div class="result-actions">
+        <button class="btn btn-primary" id="btn-retake">重新测试</button>
+        <button class="btn btn-ghost" id="btn-share">保存结果</button>
+      </div>
+
+      <p class="disclaimer">测出来啥玩意跟我可没关系。</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <p>测出来啥玩意跟我可没关系。</p>
+</footer>
+
+<noscript>
+  <div class="noscript-note">本测试需要启用 JavaScript 才能运行，请检查浏览器设置后刷新页面。</div>
+</noscript>
+
+<script src="script.js" defer></script>
+</body>
+</html>
